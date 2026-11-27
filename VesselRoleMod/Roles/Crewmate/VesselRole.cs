@@ -167,10 +167,10 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 		vessel.RemoveExistingModifier<VesselAdorcismModifier>();
 	}
 
-	public static void VesselClosed(PlayerControl vessel, PlayerControl? ghost = null)
+	public static void VesselClosed(PlayerControl vessel)
 	{
 		foreach (var validMod in ModifierUtils.GetActiveModifiers
-			<ValidAdorcismGhostModifier>(x => IsModifierToRemove(x, vessel, ghost)))
+			<ValidAdorcismGhostModifier>(x => x.Vessel.PlayerId == vessel.PlayerId))
 		{
 			if (validMod == null)
 			{
@@ -183,7 +183,7 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 
 			if (seekingGhost.AmOwner)
 			{
-				seekingGhost.RemoveExistingModifier<PoltergeistArrowModifier>(x => IsModifierToRemove(x, vessel, ghost));
+				seekingGhost.RemoveExistingModifier<PoltergeistArrowModifier>(x => x.Vessel.PlayerId == vessel.PlayerId);
 
 				if (!seekingGhost.HasModifierOfType<IVesselSeekingModifier>())
 				{
@@ -191,12 +191,6 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 				}
 			}
 		}
-	}
-
-	private static bool IsModifierToRemove<T>(T modifier, PlayerControl vessel, PlayerControl? ghost) where T : BaseModifier, IVesselModifier
-	{
-		return vessel.PlayerId == modifier.Vessel.PlayerId ||
-			   ghost?.PlayerId == modifier.Player.PlayerId;
 	}
 	#endregion
 
@@ -322,9 +316,6 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 		{
 			vessel.AddModifier<VesselPossessedModifier>(ghost);
 		}
-		vessel.RemoveExistingModifier<VesselAdorcismModifier>();
-
-		VesselClosed(vessel, ghost);
 
 		if (vessel.TryGetModifier<GlitchHackedModifier>(out var hackMod))
 		{

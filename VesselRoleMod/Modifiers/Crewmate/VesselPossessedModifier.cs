@@ -48,14 +48,14 @@ public sealed class VesselPossessedModifier(PlayerControl ghost) : ActivePossess
 				MapBehaviour.Instance.Close();
 
 			Player.MyPhysics.ClearVentState();
-
-			Player.RemoveExistingModifier<VesselAdorcismModifier>();
 		}
 
 		if (Options.CanSeeGhostRole)
 		{
 			Vessel.AddModifier<VesselPoltergeistRevealModifier>(Ghost, Vessel);
 		}
+
+		Player.RemoveExistingModifier<VesselAdorcismModifier>();
 
 		var vesselAbilityEvent = new CustomAbilityEvent<VesselAbilityType>(VesselAbilityType.AdorcismSuccess, Ghost, Player);
 		MiraEventManager.InvokeEvent(vesselAbilityEvent);
