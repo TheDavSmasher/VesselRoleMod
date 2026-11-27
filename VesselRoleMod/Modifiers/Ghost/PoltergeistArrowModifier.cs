@@ -1,4 +1,5 @@
 ﻿using MiraAPI.GameOptions;
+using TownOfUs.Modifiers;
 using TownOfUs.Modules.RainbowMod;
 using UnityEngine;
 using VesselRoleMod.Modules.ControlSystem;
@@ -8,18 +9,19 @@ using VesselRoleMod.Utilities;
 namespace VesselRoleMod.Modifiers.Ghost;
 
 /// <summary>
-/// Modifier added to ghosts when a Vessel is performing an Adorcism, which gives an arrow to them to possess.
+/// Modifier added for ghosts when a Vessel is performing an Adorcism, which gives an arrow to them to possess.
 /// </summary>
+/// <param name="ghost">The Ghost owner of the modifier.</param>
 /// <param name="vessel">The Vessel player that the arrow points to.</param>
-public sealed class PoltergeistArrowModifier(PlayerControl vessel)
-	: ArrowSourceModifier(vessel, vessel.GetPlayerColor(), 0), IVesselModifier
+public sealed class PoltergeistArrowModifier(PlayerControl ghost, PlayerControl vessel)
+	: ArrowTargetModifier(ghost, vessel.GetPlayerColor(), 0), IVesselModifier
 {
 	public override float Duration => OptionGroupSingleton<VesselOptions>.Instance.AdorciseWindow;
 
 	public override bool AutoStart => true;
 
-	public PlayerControl Vessel => Owner;
-	public PlayerControl Ghost => Player;
+	public PlayerControl Vessel => Player;
+	public PlayerControl Ghost => Owner;
 
 	public override void FixedUpdate()
 	{

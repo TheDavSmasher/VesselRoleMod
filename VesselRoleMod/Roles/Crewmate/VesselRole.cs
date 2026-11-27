@@ -141,8 +141,8 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 
 			if (ghost.AmOwner)
 			{
-				var mod = new PoltergeistArrowModifier(vessel);
-				ghost.AddModifier(mod);
+				var mod = new PoltergeistArrowModifier(ghost, vessel);
+				vessel.AddModifier(mod);
 
 				CustomButtonSingleton<PoltergeistPossessButton>.Instance.SetActive(true, ghost.Data.Role);
 			}
@@ -182,7 +182,7 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 
 			if (ghost.AmOwner)
 			{
-				ghost.RemoveExistingModifier<PoltergeistArrowModifier>(x => x.Vessel.PlayerId == vessel.PlayerId);
+				vessel.RemoveExistingModifier<PoltergeistArrowModifier>();
 
 				if (!ghost.HasModifierOfType<IVesselSeekingModifier>())
 				{
