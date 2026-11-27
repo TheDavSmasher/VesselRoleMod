@@ -46,8 +46,8 @@ public sealed class VesselOptions : AbstractOptionGroup<VesselRole>
 	};
 
 	public ModdedEnumOption<VesselOnKillType> KillingGhostOnKill { get; set; } =
-		new("VesselOptionOnGhostKill", VesselOnKillType.CannotKill,
-			["VesselOptionOnGhostKillEnumNone", "VesselOptionOnGhostKillEnumCannotKill", "VesselOptionOnGhostKillEnumCannotPossess"])
+		new("VesselOptionOnGhostKill", VesselOnKillType.GhostCannotKill,
+			["VesselOptionOnGhostKillEnumNone", "VesselOptionOnGhostKillEnumVesselCannotKill", "VesselOptionOnGhostKillEnumGhostCannotKill", "VesselOptionOnGhostKillEnumGhostCannotPossess"])
 		{
 			Visible = () => OptionGroupSingleton<VesselOptions>.Instance.KillingGhostsCanKill.Value
 		};
@@ -78,6 +78,7 @@ public enum VesselRejectionType
 public enum VesselOnKillType
 {
 	None,
-	CannotKill,
-	CannotPossess
+	VesselCannotKill,
+	GhostCannotKill,
+	GhostCannotPossess
 }

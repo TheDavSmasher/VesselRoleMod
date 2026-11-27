@@ -13,6 +13,7 @@ public enum VesselModRpc : uint
 	VesselEnterVent,
 	VesselExitVent,
 	VesselMoveVent,
+	BlockVesselKilling,
 	ChangePossessionControl
 }
 

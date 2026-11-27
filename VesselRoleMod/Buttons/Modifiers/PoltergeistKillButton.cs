@@ -43,8 +43,7 @@ public sealed class PoltergeistKillButton : TownOfUsTargetButton<PlayerControl>,
 	{
 		return PlayerControl.LocalPlayer != null &&
 			   PlayerControl.LocalPlayer.Data.IsDead &&
-			   Modifier?.Vessel.Data.Role is VesselRole &&
-			   Options.KillingGhostsCanKill &&
+			   Modifier?.Vessel.Data.Role is VesselRole { CanKill: true } &&
 			   ((IVesselModifier)Modifier!).Role.HasKillingAbility();
 	}
 
@@ -130,9 +129,10 @@ public sealed class PoltergeistKillButton : TownOfUsTargetButton<PlayerControl>,
 			Modifier!.Vessel,
 			causeOfDeath: "VesselPossession");
 
-		if (Options.KillingGhostOnKill == VesselOnKillType.CannotPossess)
+		if (Options.KillingGhostOnKill == VesselOnKillType.GhostCannotPossess ||
+			Options.KillingGhostOnKill == VesselOnKillType.VesselCannotKill)
 		{
-			VesselRole.RpcGhostEndPossession(PlayerControl.LocalPlayer, Modifier!.Vessel, true);
+			VesselRole.RpcBlockVesselKilling(PlayerControl.LocalPlayer, Modifier!.Vessel);
 		}
 	}
 }

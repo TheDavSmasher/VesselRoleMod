@@ -44,6 +44,10 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 
 	private static VesselOptions Options => OptionGroupSingleton<VesselOptions>.Instance;
 
+	public bool CanKill => canStillKill && Options.KillingGhostsCanKill;
+
+	private bool canStillKill = true;
+
 	public string GetAdvancedDescription()
 	{
 		return
@@ -71,12 +75,16 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 		{
 			player.AddModifier<VesselBlacklistModifier>();
 		}
+
+		canStillKill = true;
 	}
 
 	public override void Deinitialize(PlayerControl targetPlayer)
 	{
 		RoleBehaviourStubs.Deinitialize(this, targetPlayer);
 		targetPlayer.RemoveExistingModifier<VesselBlacklistModifier>();
+
+		canStillKill = true;
 	}
 
 	public override void OnMeetingStart()
@@ -490,6 +498,36 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 	#endregion
 
 	#region Possession Control
+	[MethodRpc((uint)VesselModRpc.BlockVesselKilling)]
+	public static void RpcBlockVesselKilling(PlayerControl ghost, PlayerControl vessel)
+	{
+		if (LobbyBehaviour.Instance)
+		{
+			MiscUtils.RunAnticheatWarning(ghost);
+			return;
+		}
+
+		if (Options.KillingGhostOnKill == VesselOnKillType.GhostCannotPossess)
+		{
+			GhostEndPossession(ghost, vessel, true);
+		}
+		else if (Options.KillingGhostOnKill == VesselOnKillType.VesselCannotKill)
+		{
+			if (!ghost.TryGetModifier<PoltergeistModifier>(out var mod, x => x.Vessel.PlayerId == vessel.PlayerId))
+			{
+				Error($"RpcBlockVesselKilling - Invalid poltergeist");
+				return;
+			}
+			if (vessel == null || vessel.Data == null || vessel.HasDied())
+			{
+				return;
+			}
+
+			(vessel.Data.Role as VesselRole)!.canStillKill = false;
+			CustomButtonSingleton<PoltergeistKillButton>.Instance.SetActive(false, ghost.Data.Role);
+		}
+	}
+
 	[MethodRpc((uint)VesselModRpc.ChangePossessionControl)]
 	public static void RpcChangeControl(PlayerControl ghost, PlayerControl vessel)
 	{

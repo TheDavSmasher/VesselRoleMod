@@ -27,8 +27,9 @@
   <string name="VesselOptionReportGhost">Report ghost instead of Vessel</string>
   <string name="VesselOptionOnGhostKill">On Ghost Kill</string>
   <string name="VesselOptionOnGhostKillEnumNone">Nothing</string>
-  <string name="VesselOptionOnGhostKillEnumCannotKill">Cannot Kill</string>
-  <string name="VesselOptionOnGhostKillEnumCannotPossess">Cannot Possess</string>
+  <string name="VesselOptionOnGhostKillEnumVesselCannotKill">Vessel Cannot Kill</string>
+  <string name="VesselOptionOnGhostKillEnumGhostCannotKill">Ghost Cannot Kill</string>
+  <string name="VesselOptionOnGhostKillEnumGhostCannotPossess">Ghost Cannot Possess</string>
   <string name="VesselOptionCanReject">Vessel can reject possession attempts</string>
   <string name="VesselOptionCanRejectEnumNone">None</string>
   <string name="VesselOptionCanRejectEnumBlacklistOnly">Through Blacklist</string>
