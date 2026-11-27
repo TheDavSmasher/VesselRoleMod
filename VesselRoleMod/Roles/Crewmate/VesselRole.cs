@@ -338,6 +338,11 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 			ghost.AddModifier<HunterStalkedModifier>(stalkMod.Hunter);
 		}
 
+		if (vessel.AmOwner && Options.CanSeeGhostName && Options.CanSeeGhostRole)
+		{
+			ghost.AddModifier<VesselPoltergeistRevealModifier>(ghost, vessel);
+		}
+
 		vessel.MyPhysics.ClearVentState();
 
 		var pos = (Vector2)vessel.transform.position;

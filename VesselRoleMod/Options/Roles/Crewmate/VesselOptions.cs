@@ -61,6 +61,9 @@ public sealed class VesselOptions : AbstractOptionGroup<VesselRole>
 		Visible = () => OptionGroupSingleton<VesselOptions>.Instance.CanRejectPossession != VesselRejectionType.Free
 	};
 
+	[ModdedToggleOption("VesselOptionKnowsGhostRole")]
+	public bool CanSeeGhostRole { get; set; } = true;
+
 	public ModdedNumberOption MaxDecisionTime { get; set; } =
 		new("VesselOptionMaxDecisionTime", 5f, 3f, 10f, 0.5f, MiraNumberSuffixes.Seconds)
 	{

@@ -35,6 +35,7 @@
   <string name="VesselOptionCanRejectEnumBlacklistOnly">Through Blacklist</string>
   <string name="VesselOptionCanRejectEnumFree">Per Attempt</string>
   <string name="VesselOptionKnowsGhostName">Vessel knows their possessor's name</string>
+  <string name="VesselOptionKnowsGhostRole">Vessel knows their possessor's role</string>
   <string name="VesselOptionMaxDecisionTime">Maximum time to reject</string>
   <!--Notifications-->
   <string name="PoltergeistControlNotif">You have possessed &lt;player&gt;!</string>

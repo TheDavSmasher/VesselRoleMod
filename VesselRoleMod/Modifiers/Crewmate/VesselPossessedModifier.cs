@@ -1,8 +1,9 @@
 ﻿using MiraAPI.Events;
 using MiraAPI.Hud;
+using MiraAPI.Modifiers;
+using MiraAPI.Utilities;
 using TownOfUs.Extensions;
 using TownOfUs.Interfaces;
-using TownOfUs.Roles;
 using TownOfUs.Utilities;
 using TownOfUs.Utilities.ControlSystem;
 using VesselRoleMod.Assets;
@@ -26,7 +27,7 @@ public sealed class VesselPossessedModifier(PlayerControl ghost) : ActivePossess
 	public override PlayerControl Ghost => ghost;
 
 	public bool ShowCurrentRoleFirst => true;
-	public bool Visible => true;
+	public bool Visible => false;
 	public CacheRoleGuess GuessMode => CacheRoleGuess.ActiveRole;
 	public RoleBehaviour CachedRole => Options.ReportGhostInstead
 		? (this as IVesselModifier).Role
@@ -51,6 +52,11 @@ public sealed class VesselPossessedModifier(PlayerControl ghost) : ActivePossess
 			Player.RemoveExistingModifier<VesselAdorcismModifier>();
 		}
 
+		if (Options.CanSeeGhostRole)
+		{
+			Vessel.AddModifier<VesselPoltergeistRevealModifier>(Ghost, Vessel);
+		}
+
 		var vesselAbilityEvent = new CustomAbilityEvent<VesselAbilityType>(VesselAbilityType.AdorcismSuccess, Ghost, Player);
 		MiraEventManager.InvokeEvent(vesselAbilityEvent);
 	}
@@ -66,19 +72,27 @@ public sealed class VesselPossessedModifier(PlayerControl ghost) : ActivePossess
 		{
 			button.ResetCooldownAndOrEffect();
 		}
+
+		Vessel.RemoveExistingModifier<VesselPoltergeistRevealModifier>();
 	}
 
 	public override void CreateNotification()
 	{
-		if (Player == null || !Player.AmOwner || PlayerControl.LocalPlayer == null)
+		if (Player == null || !Player.AmOwner || PlayerControl.LocalPlayer == null || Ghost == null || Ghost.Data == null)
 		{
 			return;
 		}
 
 		if (notification == null)
 		{
-			var ghostName = (Options.CanRejectPossession == VesselRejectionType.Free || Options.CanSeeGhostName) ? Ghost.Data.PlayerName :
-				Ghost?.Data?.Role is ITownOfUsRole touRole ? touRole.RoleName : "Poltergeist";
+			var roleName = Ghost.Data.Role.GetRoleName();
+
+			var ghostName = (Options.CanRejectPossession == VesselRejectionType.Free || Options.CanSeeGhostName)
+				? Ghost.Data.PlayerName + (Options.CanSeeGhostRole ? $" ({roleName})" : "")
+				: Options.CanSeeGhostRole
+				? roleName
+				: "Poltergeist";
+
 			notification = ControlledFeedbackUtilities.ShowControlledByNotification(
 				ghostName,
 				VesselRoleModColors.Vessel,
