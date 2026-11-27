@@ -1,7 +1,6 @@
 ﻿using MiraAPI.GameOptions;
 using MiraAPI.Modifiers.Types;
 using MiraAPI.PluginLoading;
-using Reactor.Utilities.Extensions;
 using TownOfUs.Modules;
 using TownOfUs.Utilities.ControlSystem;
 using VesselRoleMod.Modules.ControlSystem;
