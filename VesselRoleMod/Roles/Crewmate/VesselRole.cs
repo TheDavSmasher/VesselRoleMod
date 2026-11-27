@@ -30,7 +30,6 @@ using VesselRoleMod.Modules.ControlSystem;
 using VesselRoleMod.Options.Roles.Crewmate;
 using VesselRoleMod.Patches.ControlSystem.Interactions;
 using VesselRoleMod.Utilities;
-using Object = UnityEngine.Object;
 
 namespace VesselRoleMod.Roles.Crewmate;
 
