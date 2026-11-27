@@ -177,7 +177,6 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 				continue;
 			}
 
-			validMod.ClearNotifications();
 			validMod.RemoveSelf();
 
 			var seekingGhost = validMod.Player;
@@ -282,11 +281,6 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 			return;
 		}
 
-		if (ghost.AmOwner)
-		{
-			mod.ClearNotifications();
-		}
-
 		if (accepted)
 		{
 			GhostPossession(ghost, vessel);
@@ -300,6 +294,8 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 	private static void VesselRejection(PlayerControl ghost, PlayerControl vessel)
 	{
 		VesselControlState.SetTimerActive(vessel.PlayerId);
+
+		ghost.RemoveExistingModifier<ValidAdorcismGhostModifier>(x => x.Vessel.PlayerId == vessel.PlayerId);
 
 		if (!ghost.AmOwner && !vessel.AmOwner)
 		{

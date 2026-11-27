@@ -51,6 +51,12 @@ public sealed class ValidAdorcismGhostModifier(PlayerControl vessel) : OpenAdorc
 		}
 	}
 
+	public override void OnDeactivate()
+	{
+		base.OnDeactivate();
+		ClearNotifications();
+	}
+
 	public void ClearNotifications()
 	{
 		ControlledFeedbackUtilities.ClearNotification(ref notification);
