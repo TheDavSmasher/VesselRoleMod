@@ -22,9 +22,16 @@ public sealed class ValidAdorcismGhostModifier(PlayerControl vessel) : OpenAdorc
 		base.OnActivate();
 
 		Coroutines.Start(MiscUtils.CoFlash(VesselRoleModColors.Vessel));
+
+		CreateNotification("VesselRoleVesselAdorcising");
 	}
 
 	public void CreateNotification()
+	{
+		CreateNotification("VesselRoleVesselIsDeciding");
+	}
+
+	private void CreateNotification(string key)
 	{
 		if (Vessel == null || Player == null || !Player.AmOwner)
 		{
@@ -33,9 +40,12 @@ public sealed class ValidAdorcismGhostModifier(PlayerControl vessel) : OpenAdorc
 
 		if (notification == null)
 		{
-			var notificationText = MiraLocaleManager.Get("VesselRoleVesselIsDeciding");
+			var notificationText = MiraLocaleManager.GetParsed(key, new()
+			{
+				["<player>"] = Vessel.Data.PlayerName,
+			});
 			notification = Helpers.CreateAndShowNotification(
-				$"<b>{VesselRoleModColors.Vessel.ToTextColor()}{notificationText.Replace("<player>", Vessel.Data.PlayerName)}</color></b>",
+				$"<b>{VesselRoleModColors.Vessel.ToTextColor()}{notificationText}</color></b>",
 				Color.white, new Vector3(0f, 2f, -20f), spr: VesselRoleIcons.Vessel.LoadAsset());
 			notification?.AdjustNotification();
 		}

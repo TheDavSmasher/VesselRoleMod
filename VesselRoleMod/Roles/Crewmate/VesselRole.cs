@@ -176,6 +176,8 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 			{
 				continue;
 			}
+
+			validMod.ClearNotifications();
 			validMod.RemoveSelf();
 
 			var seekingGhost = validMod.Player;
