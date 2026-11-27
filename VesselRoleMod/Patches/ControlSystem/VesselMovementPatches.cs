@@ -113,9 +113,8 @@ public static class VesselMovementPatches
 		if (player.AmOwner &&
 			PlayerControl.LocalPlayer &&
 			PlayerControl.LocalPlayer.TryGetModifierOfType<IVesselPossessModifier>(out var mod) &&
-			mod.Vessel != null)
+			mod.Vessel is { } vessel)
 		{			
-			var vessel = mod.Vessel;
 			if (VesselControlState.IsActionable(PlayerControl.LocalPlayer.PlayerId))
 			{
 				if (vessel.Data == null || vessel.HasDied() || vessel.Data.Disconnected)
