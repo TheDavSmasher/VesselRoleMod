@@ -15,7 +15,7 @@ public sealed class ValidAdorcismGhostModifier(PlayerControl vessel) : OpenAdorc
 	public PlayerControl Ghost => Player;
 	public override PlayerControl Vessel => vessel;
 
-	private LobbyNotificationMessage? decisionNotification;
+	private LobbyNotificationMessage? notification;
 
 	public override void OnActivate()
 	{
@@ -31,18 +31,18 @@ public sealed class ValidAdorcismGhostModifier(PlayerControl vessel) : OpenAdorc
 			return;
 		}
 
-		if (decisionNotification == null)
+		if (notification == null)
 		{
-			var decisionText = MiraLocaleManager.Get("VesselRoleVesselIsDeciding");
-			decisionNotification = Helpers.CreateAndShowNotification(
-				$"<b>{VesselRoleModColors.Vessel.ToTextColor()}{decisionText.Replace("<player>", Vessel.Data.PlayerName)}</color></b>",
+			var notificationText = MiraLocaleManager.Get("VesselRoleVesselIsDeciding");
+			notification = Helpers.CreateAndShowNotification(
+				$"<b>{VesselRoleModColors.Vessel.ToTextColor()}{notificationText.Replace("<player>", Vessel.Data.PlayerName)}</color></b>",
 				Color.white, new Vector3(0f, 2f, -20f), spr: VesselRoleIcons.Vessel.LoadAsset());
-			decisionNotification?.AdjustNotification();
+			notification?.AdjustNotification();
 		}
 	}
 
 	public void ClearNotifications()
 	{
-		ControlledFeedbackUtilities.ClearNotification(ref decisionNotification);
+		ControlledFeedbackUtilities.ClearNotification(ref notification);
 	}
 }
