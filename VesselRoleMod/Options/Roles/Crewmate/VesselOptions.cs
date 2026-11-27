@@ -48,9 +48,9 @@ public sealed class VesselOptions : AbstractOptionGroup<VesselRole>
 	public ModdedEnumOption<VesselOnKillType> KillingGhostOnKill { get; set; } =
 		new("VesselOptionOnGhostKill", VesselOnKillType.GhostCannotKill,
 			["VesselOptionOnGhostKillEnumNone", "VesselOptionOnGhostKillEnumVesselCannotKill", "VesselOptionOnGhostKillEnumGhostCannotKill", "VesselOptionOnGhostKillEnumGhostCannotPossess"])
-		{
-			Visible = () => OptionGroupSingleton<VesselOptions>.Instance.KillingGhostsCanKill.Value
-		};
+	{
+		Visible = () => OptionGroupSingleton<VesselOptions>.Instance.KillingGhostsCanKill.Value
+	};
 
 	public ModdedEnumOption<VesselRejectionType> CanRejectPossession { get; set; } =
 		new("VesselOptionCanReject", VesselRejectionType.None,
@@ -63,9 +63,9 @@ public sealed class VesselOptions : AbstractOptionGroup<VesselRole>
 
 	public ModdedNumberOption MaxDecisionTime { get; set; } =
 		new("VesselOptionMaxDecisionTime", 5f, 3f, 10f, 0.5f, MiraNumberSuffixes.Seconds)
-		{
-			Visible = () => OptionGroupSingleton<VesselOptions>.Instance.CanRejectPossession == VesselRejectionType.Free
-		};
+	{
+		Visible = () => OptionGroupSingleton<VesselOptions>.Instance.CanRejectPossession == VesselRejectionType.Free
+	};
 }
 
 public enum VesselRejectionType
