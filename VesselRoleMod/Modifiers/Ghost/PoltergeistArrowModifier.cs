@@ -3,15 +3,16 @@ using TownOfUs.Modules.RainbowMod;
 using UnityEngine;
 using VesselRoleMod.Modules.ControlSystem;
 using VesselRoleMod.Options.Roles.Crewmate;
+using VesselRoleMod.Utilities;
 
 namespace VesselRoleMod.Modifiers.Ghost;
 
 /// <summary>
 /// Modifier added to ghosts when a Vessel is performing an Adorcism, which gives an arrow to them to possess.
 /// </summary>
-/// <param name="owner">The Vessel player that the arrow points to</param>
-public sealed class PoltergeistArrowModifier(PlayerControl owner, Color color)
-	: ArrowSourceModifier(owner, color, 0), IVesselModifier
+/// <param name="vessel">The Vessel player that the arrow points to.</param>
+public sealed class PoltergeistArrowModifier(PlayerControl vessel)
+	: ArrowSourceModifier(vessel, vessel.GetPlayerColor(), 0), IVesselModifier
 {
 	public override float Duration => OptionGroupSingleton<VesselOptions>.Instance.AdorciseWindow;
 

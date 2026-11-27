@@ -124,7 +124,6 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 			return;
 		}
 
-		var color = Palette.PlayerColors[vessel.GetDefaultAppearance().ColorId];
 		var allPlayers = PlayerControl.AllPlayerControls.ToArray().Where(x => x.PlayerId != vessel.PlayerId).ToList();
 
 		foreach (var (ghostId, ghostName) in ghosts)
@@ -143,7 +142,7 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 
 			if (ghost.AmOwner)
 			{
-				var mod = new PoltergeistArrowModifier(vessel, color);
+				var mod = new PoltergeistArrowModifier(vessel);
 				ghost.AddModifier(mod);
 
 				CustomButtonSingleton<PoltergeistPossessButton>.Instance.SetActive(true, ghost.Data.Role);

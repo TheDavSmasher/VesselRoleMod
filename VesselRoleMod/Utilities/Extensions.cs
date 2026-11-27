@@ -6,6 +6,7 @@ using System.Linq;
 using TownOfUs.Roles;
 using TownOfUs.Roles.Crewmate;
 using TownOfUs.Utilities;
+using TownOfUs.Utilities.Appearances;
 using UnityEngine;
 
 namespace VesselRoleMod.Utilities;
@@ -104,5 +105,10 @@ public static class Extensions
 				allVents[i].SetButtons(enabled: false);
 			}
 		}
+	}
+
+	public static Color GetPlayerColor(this PlayerControl player)
+	{
+		return Palette.PlayerColors[player.GetDefaultAppearance().ColorId];
 	}
 }
