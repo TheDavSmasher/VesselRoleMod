@@ -24,7 +24,7 @@ public sealed class PoltergeistArrowModifier(PlayerControl vessel)
 	public override void FixedUpdate()
 	{
 		TimerActive = true;
-		if (VesselControlState.IsPausingTimer(Owner.PlayerId))
+		if (VesselControlState.IsPausingTimer(Vessel.PlayerId))
 		{
 			TimerActive = false;
 		}
@@ -43,6 +43,6 @@ public sealed class PoltergeistArrowModifier(PlayerControl vessel)
 		var spr = Arrow.gameObject.GetComponent<SpriteRenderer>();
 		var r = Arrow.gameObject.AddComponent<BasicRainbowBehaviour>();
 
-		r.AddRend(spr, Owner.cosmetics.ColorId);
+		r.AddRend(spr, Vessel.cosmetics.ColorId);
 	}
 }
