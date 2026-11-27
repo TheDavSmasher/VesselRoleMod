@@ -43,6 +43,8 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 	public string RoleDescription => MiraLocaleManager.Get("VesselRoleIntroBlurb");
 	public string RoleLongDescription => MiraLocaleManager.Get("VesselRoleTabDescription");
 
+	private static VesselOptions Options => OptionGroupSingleton<VesselOptions>.Instance;
+
 	public string GetAdvancedDescription()
 	{
 		return
@@ -65,7 +67,7 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 	{
 		RoleBehaviourStubs.Initialize(this, player);
 
-		if (OptionGroupSingleton<VesselOptions>.Instance.CanRejectPossession != VesselRejectionType.None &&
+		if (Options.CanRejectPossession != VesselRejectionType.None &&
 			!player.HasModifier<VesselBlacklistModifier>())
 		{
 			player.AddModifier<VesselBlacklistModifier>();
@@ -222,7 +224,7 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 			return;
 		}
 
-		if (OptionGroupSingleton<VesselOptions>.Instance.CanRejectPossession != VesselRejectionType.Free)
+		if (Options.CanRejectPossession != VesselRejectionType.Free)
 		{
 			GhostPossession(ghost, vessel);
 			return;

@@ -44,7 +44,7 @@ public sealed class PoltergeistKillButton : TownOfUsTargetButton<PlayerControl>,
 		return PlayerControl.LocalPlayer != null &&
 			   PlayerControl.LocalPlayer.Data.IsDead &&
 			   Modifier?.Vessel.Data.Role is VesselRole &&
-			   OptionGroupSingleton<VesselOptions>.Instance.KillingGhostsCanKill &&
+			   Options.KillingGhostsCanKill &&
 			   ((IVesselModifier)Modifier!).Role.HasKillingAbility();
 	}
 
