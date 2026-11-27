@@ -1,6 +1,6 @@
 ﻿using MiraAPI.Translation;
 using MiraAPI.Utilities;
-using Reactor.Utilities.Extensions;
+using Reactor.Utilities;
 using TownOfUs.Utilities;
 using TownOfUs.Utilities.ControlSystem;
 using UnityEngine;
@@ -16,6 +16,13 @@ public sealed class ValidAdorcismGhostModifier(PlayerControl vessel) : OpenAdorc
 	public override PlayerControl Vessel => vessel;
 
 	private LobbyNotificationMessage? decisionNotification;
+
+	public override void OnActivate()
+	{
+		base.OnActivate();
+
+		Coroutines.Start(MiscUtils.CoFlash(VesselRoleModColors.Vessel));
+	}
 
 	public void CreateNotification()
 	{
