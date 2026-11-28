@@ -724,7 +724,7 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 		else if (ghost.AmOwner || vessel.AmOwner)
 		{
 			var button = CustomButtonSingleton<PoltergeistVentButton>.Instance;
-			if (!button.HasEffect || button.EffectActive)
+			if (button.EffectActive)
 			{
 				button.EffectActive = false;
 			}

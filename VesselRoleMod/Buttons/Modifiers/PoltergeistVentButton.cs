@@ -101,14 +101,9 @@ public sealed class PoltergeistVentButton : PoltergeistTargetButton<IVesselPosse
 				VesselRole.RpcVesselEnterVent(Modifier.Ghost, Modifier.Vessel, Target.Id);
 			}
 		}
-		else if (!HasEffect || Timer > 0)
+		else if (Timer != 0)
 		{
 			OnEffectEnd();
-			if (!HasEffect)
-			{
-				EffectActive = false;
-				Timer = Cooldown;
-			}
 		}
 	}
 
