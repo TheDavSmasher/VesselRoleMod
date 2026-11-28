@@ -13,7 +13,6 @@ using TownOfUs.Roles.Crewmate;
 using TownOfUs.Roles.Neutral;
 using UnityEngine;
 using VesselRoleMod.Modifiers;
-using VesselRoleMod.Modifiers.Ghost;
 using VesselRoleMod.Modules.ControlSystem;
 using VesselRoleMod.Options.Roles.Crewmate;
 using VesselRoleMod.Roles.Crewmate;
@@ -30,8 +29,6 @@ public sealed class PoltergeistVentButton : PoltergeistTargetButton<IVesselPosse
 	{
 		get
 		{
-			if (PlayerControl.LocalPlayer.TryGetModifier<GhostVentCooldownModifier>(out var mod))
-				return mod.TimeRemaining;
 			if (EffectActive || HasEffect || (Modifier?.Vessel != null && Modifier.Vessel.inVent))
 			{
 				if (GetRoleButton() is { } button)

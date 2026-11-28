@@ -404,12 +404,6 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 			if (vessel.inVent)
 			{
 				vessel.MyPhysics.ClearVentState();
-
-				if (ghost.AmOwner &&
-					CustomButtonSingleton<PoltergeistVentButton>.Instance.Cooldown > 0.001f)
-				{
-					ghost.AddModifier<GhostVentCooldownModifier>();
-				}
 			}
 			else
 			{
@@ -735,11 +729,6 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 				button.EffectActive = false;
 			}
 			button.Timer = button.Cooldown;
-
-			if (ghost.AmOwner && button.Cooldown > 0.001f)
-			{
-				ghost.AddModifier<GhostVentCooldownModifier>();
-			}
 		}
 	}
 
