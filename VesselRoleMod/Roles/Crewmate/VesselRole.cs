@@ -5,6 +5,7 @@ using MiraAPI.Patches.Stubs;
 using MiraAPI.Roles;
 using MiraAPI.Translation;
 using MiraAPI.Utilities;
+using MiraAPI.Utilities.Assets;
 using Reactor.Networking.Attributes;
 using Reactor.Utilities.Extensions;
 using System;
@@ -61,6 +62,7 @@ public sealed class VesselRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
 
 	public CustomRoleConfiguration Configuration => new(this)
 	{
+		IconTmp = TmpSpriteUtils.CreateSpriteAsset(VesselRoleIcons.Vessel.LoadAsset(), "TouVessel.Role.Crewmate.Vessel", 1.45f),
 		Icon = VesselRoleIcons.Vessel,
 		IntroSound = TouAudio.MediumIntroSound
 	};
