@@ -14,7 +14,7 @@ using VesselRoleMod.Modifiers;
 namespace VesselRoleMod.Buttons;
 
 [MiraIgnore]
-public abstract class PoltergeistTargetButton<TModifier, TTarget> : VesselRoleButton<TModifier> where TModifier : IVesselModifier
+public abstract class PoltergeistTargetButton<TModifier, TTarget> : VesselRoleButton<TModifier> where TModifier : class, IVesselModifier
 																								where TTarget : MonoBehaviour
 {
 	/// <summary>

@@ -1,4 +1,5 @@
 ﻿using MiraAPI.LocalSettings;
+using MiraAPI.Modifiers;
 using MiraAPI.PluginLoading;
 using TownOfUs;
 using TownOfUs.Buttons;
@@ -8,12 +9,11 @@ using VesselRoleMod.Modifiers;
 using VesselRoleMod.Modifiers.Ghost;
 using VesselRoleMod.Modules.ControlSystem;
 using VesselRoleMod.Roles.Crewmate;
-using VesselRoleMod.Utilities;
 
 namespace VesselRoleMod.Buttons;
 
 [MiraIgnore]
-public abstract class VesselRoleButton<TModifier> : TownOfUsButton where TModifier : IVesselModifier
+public abstract class VesselRoleButton<TModifier> : TownOfUsButton where TModifier : class, IVesselModifier
 {
 	public override bool UsableInDeath => Modifier is IVesselSeekingModifier;
 	public override float InitialCooldown => 0.001f;

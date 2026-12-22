@@ -10,6 +10,7 @@ using Reactor.Networking;
 using Reactor.Networking.Attributes;
 using Reactor.Utilities;
 using System.Globalization;
+using System.Reflection;
 using TownOfUs;
 
 namespace VesselRoleMod;
@@ -22,6 +23,8 @@ namespace VesselRoleMod;
 [ReactorModFlags(ModFlags.RequireOnAllClients)]
 public partial class VesselRoleModPlugin : BasePlugin, IMiraPlugin
 {
+	public static Assembly ModAssembly { get; } = typeof(VesselRoleModPlugin).Assembly;
+
 	/// <summary>
 	///     Gets the specified Culture for string manipulations.
 	/// </summary>
@@ -46,7 +49,7 @@ public partial class VesselRoleModPlugin : BasePlugin, IMiraPlugin
 	public override void Load()
 	{
 		ReactorCredits.Register("Tou Extension: Vessel Role", Version, IsDevBuild, ReactorCredits.AlwaysShow);
-		MiraLocaleManager.Register("toumiragames.tou.vesselrole", "TouVesselRole");
+		MiraLocaleManager.Register("toumiragames.tou.vesselrole", "TouVesselRole", ModAssembly);
 
 		Harmony.PatchAll();
 	}

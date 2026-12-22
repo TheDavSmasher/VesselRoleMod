@@ -1,6 +1,7 @@
 ﻿using MiraAPI.Translation;
 using MiraAPI.Utilities;
 using Reactor.Utilities;
+using System.Collections.Generic;
 using TownOfUs.Utilities;
 using TownOfUs.Utilities.ControlSystem;
 using UnityEngine;
@@ -40,7 +41,7 @@ public sealed class ValidAdorcismGhostModifier(PlayerControl vessel) : OpenAdorc
 
 		if (notification == null)
 		{
-			var notificationText = MiraLocaleManager.GetParsed(key, new()
+			var notificationText = MiraLocaleManager.GetParsed(key, new Dictionary<string, string>()
 			{
 				["<player>"] = Vessel.Data.PlayerName,
 			});

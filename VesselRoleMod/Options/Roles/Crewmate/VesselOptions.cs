@@ -3,6 +3,7 @@ using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Roles;
 using MiraAPI.Utilities;
+using System;
 using UnityEngine;
 using VesselRoleMod.Roles.Crewmate;
 
@@ -46,14 +47,14 @@ public sealed class VesselOptions : AbstractOptionGroup<VesselRole>
 	};
 
 	public ModdedEnumOption<VesselOnKillType> KillingGhostOnKill { get; set; } =
-		new("VesselOptionOnGhostKill", VesselOnKillType.GhostCannotKill,
+		new("VesselOptionOnGhostKill", VesselOnKillType.GhostCannotKill, Enum.GetValues<VesselOnKillType>(),
 			["VesselOptionOnGhostKillEnumNone", "VesselOptionOnGhostKillEnumVesselCannotKill", "VesselOptionOnGhostKillEnumGhostCannotKill", "VesselOptionOnGhostKillEnumGhostCannotPossess"])
 	{
 		Visible = () => OptionGroupSingleton<VesselOptions>.Instance.KillingGhostsCanKill.Value
 	};
 
 	public ModdedEnumOption<VesselRejectionType> CanRejectPossession { get; set; } =
-		new("VesselOptionCanReject", VesselRejectionType.None,
+		new("VesselOptionCanReject", VesselRejectionType.None, Enum.GetValues<VesselRejectionType>(),
 			["VesselOptionCanRejectEnumNone", "VesselOptionCanRejectEnumBlacklistOnly", "VesselOptionCanRejectEnumFree"]);
 
 	public ModdedToggleOption CanSeeGhostName { get; set; } = new("VesselOptionKnowsGhostName", false)

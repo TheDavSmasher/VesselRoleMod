@@ -3,6 +3,7 @@ using MiraAPI.GameOptions;
 using MiraAPI.Modifiers;
 using System.Linq;
 using TownOfUs.Modules;
+using TownOfUs.Roles;
 using TownOfUs.Utilities;
 using VesselRoleMod.Modifiers.Ghost;
 using VesselRoleMod.Modules.ControlSystem;
@@ -48,8 +49,7 @@ public static class TouModulePatches
 		}
 	}
 
-	[HarmonyPatch(typeof(BodyReport), nameof(BodyReport.ParseMedicReport))]
-	[HarmonyPatch(typeof(BodyReport), nameof(BodyReport.ParseForensicReport))]
+	[HarmonyPatch(typeof(IBodyReportChat), nameof(IBodyReportChat.ParseReport))]
 	[HarmonyPrefix]
 	public static void ParseBodyReportPrefix(ref BodyReport br)
 	{

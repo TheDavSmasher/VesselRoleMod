@@ -1,7 +1,7 @@
 ﻿using HarmonyLib;
+using MiraAPI.Modifiers;
 using VesselRoleMod.Modifiers;
 using VesselRoleMod.Modules.ControlSystem;
-using VesselRoleMod.Utilities;
 
 namespace VesselRoleMod.Patches.ControlSystem.Interactions;
 

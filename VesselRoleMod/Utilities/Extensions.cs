@@ -13,22 +13,6 @@ namespace VesselRoleMod.Utilities;
 
 public static class Extensions
 {
-	public static bool HasModifierOfType<T>(this PlayerControl player, Func<T, bool>? predicate = null)
-	{
-		return player.GetModifierComponent().ActiveModifiers.OfType<T>().Any(predicate ?? (_ => true));
-	}
-
-	public static T? GetModifierOfType<T>(this PlayerControl player, Func<T, bool>? predicate = null)
-	{
-		return player.GetModifierComponent().ActiveModifiers.OfType<T>().Where(predicate ?? (_ => true)).FirstOrDefault();
-	}
-
-	public static bool TryGetModifierOfType<T>(this PlayerControl player, [NotNullWhen(true)] out T? modifier, Func<T, bool>? predicate = null)
-	{
-		modifier = GetModifierOfType(player, predicate);
-		return modifier != null;
-	}
-
 	public static bool HasKillingAbility(this PlayerControl player)
 	{
 		return player.Data.Role.HasKillingAbility();
@@ -67,11 +51,6 @@ public static class Extensions
 	public static Vector2 ApplyDeadzone(this Vector2 v)
 	{
 		return v.sqrMagnitude < DirectionDeadzone * DirectionDeadzone ? Vector2.zero : v;
-	}
-
-	public static void RemoveSelf(this BaseModifier modifier)
-	{
-		modifier.ModifierComponent?.RemoveModifier(modifier);
 	}
 
 	public static void RemoveExistingModifier<T>(this PlayerControl player, Func<T, bool>? predicate = null) where T : BaseModifier
