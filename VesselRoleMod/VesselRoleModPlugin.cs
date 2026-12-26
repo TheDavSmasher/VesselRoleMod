@@ -9,7 +9,6 @@ using Reactor;
 using Reactor.Networking;
 using Reactor.Networking.Attributes;
 using Reactor.Utilities;
-using System.Globalization;
 using System.Reflection;
 using TownOfUs;
 
@@ -24,11 +23,6 @@ namespace VesselRoleMod;
 public partial class VesselRoleModPlugin : BasePlugin, IMiraPlugin
 {
 	public static Assembly ModAssembly { get; } = typeof(VesselRoleModPlugin).Assembly;
-
-	/// <summary>
-	///     Gets the specified Culture for string manipulations.
-	/// </summary>
-	public static CultureInfo Culture => TownOfUsPlugin.Culture;
 
 	public Harmony Harmony { get; } = new(Id);
 
